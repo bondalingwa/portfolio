@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kaiden - Minecraft Developer Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+      color: #e0e0e0;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+      padding: 80px 20px 60px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(110, 231, 255, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      color: #6ee7ff;
+      margin-bottom: 15px;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(110, 231, 255, 0.3);
+    }
+
+    .hero .subtitle {
+      font-size: 1.3rem;
+      color: #b8b8b8;
+      margin-bottom: 20px;
+    }
+
+    .hero .contact-info {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 12px 24px;
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(110, 231, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .hero .contact-info:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(110, 231, 255, 0.2);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    h2 {
+      color: #6ee7ff;
+      font-size: 2rem;
+      margin-bottom: 25px;
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #6ee7ff 0%, transparent 100%);
+    }
+
+    h3 {
+      color: #8ef6ff;
+      font-size: 1.4rem;
+      margin: 25px 0 12px;
+      font-weight: 600;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(22, 22, 29, 0.8) 0%, rgba(30, 30, 40, 0.8) 100%);
+      padding: 35px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(110, 231, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(110, 231, 255, 0.15);
+      border-color: rgba(110, 231, 255, 0.3);
+    }
+
+    .card p {
+      margin-bottom: 15px;
+      color: #c5c5c5;
+    }
+
+    .tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      background: linear-gradient(135deg, #2a2a3e 0%, #1f1f2e 100%);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      border: 1px solid rgba(110, 231, 255, 0.2);
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+
+    .tag:hover {
+      background: linear-gradient(135deg, #3a3a4e 0%, #2f2f3e 100%);
+      border-color: rgba(110, 231, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .project {
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+      margin-bottom: 25px;
+      border-left: 4px solid #6ee7ff;
+      transition: all 0.3s ease;
+    }
+
+    .project:hover {
+      background: rgba(0, 0, 0, 0.3);
+      border-left-width: 6px;
+    }
+
+    .project h3 {
+      margin-top: 0;
+      color: #6ee7ff;
+    }
+
+    .project .tech {
+      color: #9ea7b8;
+      font-size: 0.95rem;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    .project .tech strong {
+      color: #6ee7ff;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      padding: 12px 0;
+      padding-left: 30px;
+      position: relative;
+      color: #c5c5c5;
+    }
+
+    ul li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: #6ee7ff;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .section-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #7a7a8a;
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(110, 231, 255, 0.1);
+      margin-top: 60px;
+    }
+
+    .highlight {
+      color: #6ee7ff;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1.1rem;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Kaiden</h1>
+      <p class="subtitle">Java, Python, C#, C++ Developer</p>
+      <div class="contact-info">
+        <span>Discord: <strong class="highlight">bondalingwa</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ABOUT -->
+    <div class="card">
+      <h2>About Me</h2>
+      <p>
+        I'm a developer focused on creating clean, performant plugins and mods for Minecraft.
+        I enjoy building systems that enhance gameplay, automation, moderation, and server performance.
+      </p>
+      <p>
+        With experience across both older (1.8.9) and modern (1.20+) Minecraft versions, 
+        I understand the nuances of real production server environments and deliver solutions that scale.
+      </p>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="card">
+      <h2>Technical Skills</h2>
+
+      <h3>Programming Languages</h3>
+      <div class="tag-container">
+        <span class="tag">Java</span>
+        <span class="tag">Python</span>
+        <span class="tag">C++</span>
+        <span class="tag">C#</span>
+      </div>
+
+      <h3>Minecraft Platforms</h3>
+      <div class="tag-container">
+        <span class="tag">Paper/Spigot</span>
+        <span class="tag">Fabric</span>
+        <span class="tag">Forge</span>
+      </div>
+
+      <h3>Systems & Features</h3>
+      <div class="tag-container">
+        <span class="tag">Scoreboards</span>
+        <span class="tag">GUI Menus</span>
+        <span class="tag">Custom Items</span>
+        <span class="tag">Event Systems</span>
+        <span class="tag">Async Tasks</span>
+        <span class="tag">Packet Manipulation</span>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="card">
+      <h2>Featured Projects</h2>
+
+      <div class="project">
+        <h3>Custom Hypixel SkyBlock Utility Plugin</h3>
+        <p>
+          Modular plugin featuring economy hooks, custom commands, intelligent chat filtering,
+          and performance-optimized background task execution for enhanced player experience.
+        </p>
+        <p class="tech"><strong>Technologies:</strong> Java, Async Schedulers, Spigot API</p>
+      </div>
+
+      <div class="project">
+        <h3>Quality-of-Life Fabric Mod</h3>
+        <p>
+          Client-side mod that adds UI improvements, toggleable feature modules,
+          and server-compatible enhancements without compromising multiplayer integrity.
+        </p>
+        <p class="tech"><strong>Technologies:</strong> Fabric, Mixins, Java</p>
+      </div>
+
+      <div class="project">
+        <h3>Anti-Cheat Detection System</h3>
+        <p>
+          Packet-based anti-cheat plugin for Paper servers that detects common exploits including
+          Speed, Fly, Killaura, and Reach hacks with minimal performance impact.
+        </p>
+        <p class="tech"><strong>Technologies:</strong> Paper API, Packet Manipulation, Java</p>
+      </div>
+    </div>
+
+    <!-- WHY HIRE -->
+    <div class="card">
+      <h2>Why Work With Me?</h2>
+      <ul>
+        <li>Started as a hobbyist developer, now tackling increasingly complex projects and systems</li>
+        <li>Strong foundation in Python with growing expertise in Java and systems programming</li>
+        <li>Committed to writing maintainable, well-documented code that other developers can understand</li>
+        <li>Quick learner who adapts to new technologies and project requirements efficiently</li>
+        <li>Passionate about optimization and creating smooth player experiences</li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="card">
+      <h2>Get In Touch</h2>
+      <p>
+        I'm open to freelance projects, collaborations, and full-time opportunities.
+        Feel free to reach out!
+      </p>
+      <p>
+        <span class="highlight">Discord:</span> <strong>bondalingwa</strong>
+      </p>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2024 Kaiden. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
